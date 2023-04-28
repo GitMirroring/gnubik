@@ -56,7 +56,7 @@ XGETTEXT_OPTIONS = \
 $(POTFILE): $(DIST_SOURCES) $(dist_script_DATA) $(desktop_DATA) $(top_srcdir)/icons/gen-dot-desktop.scm
 	@$(MKDIR_P) po
 	$(XGETTEXT) --directory=$(top_srcdir) $(XGETTEXT_OPTIONS) $(DIST_SOURCES) --language=C --keyword=_ --keyword=N_ -o $@
-	$(XGETTEXT) --directory=$(top_srcdir) $(XGETTEXT_OPTIONS) $(dist_script_DATA) $(desktop_DATA) $(top_srcdir)/icons/gen-dot-desktop.scm --language=scheme --keyword=_ --keyword=N_ -j -o $@
+	$(XGETTEXT) --directory=$(top_srcdir) $(XGETTEXT_OPTIONS) $(dist_script_DATA) $(desktop_DATA) icons/gen-dot-desktop.scm --language=scheme --keyword=_ --keyword=N_ -j -o $@
 	$(SED) -e '/POT-Creation-Date: /d' $@ > $@,tmp
 	mv $@,tmp $@
 

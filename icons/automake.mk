@@ -16,7 +16,9 @@ uninstall-icons:
 	for size in $(sizes); do \
           $(RM) $(themedir)/$${size}x$${size}/$(context)/gnubik.png ; \
 	done 
-	gtk-update-icon-cache --ignore-theme-index $(themedir)
+	if test -z $(DESTDIR) ; then \
+	 gtk-update-icon-cache --ignore-theme-index $(themedir) ; \
+	fi
 
 desktopdir=$(DESTDIR)$(datadir)/applications
 

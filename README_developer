@@ -3,10 +3,11 @@ To build this source from Git,  use
 ./autogen.sh
 
 It's been tested with 
-  autoconf 2.69
-  automake 1.11.6
-  make     3.81
-  gettext  0.18.1
+  autoconf 2.71
+  automake 1.16.5
+  make     4.3
+  gettext  0.21
+  guile    3.0.8
 
 Other versions may or may not work.
 

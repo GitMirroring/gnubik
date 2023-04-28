@@ -13,19 +13,24 @@ dnl    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 dnl    GNU General Public License for more details.
 dnl  
 dnl    You should have received a copy of the GNU General Public License
-dnl    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+dnl    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 dnl Process this file with autoconf to produce a configure script.
 
 
 AX_PREREQ(2.60)
-AC_INIT([GNUbik], [2.4.3], [bug-gnubik@gnu.org], [gnubik], [http://www.gnu.org/software/gnubik])
+AC_INIT([GNUbik],[2.4.3],[bug-gnubik@gnu.org],[gnubik],[https://www.gnu.org/software/gnubik])
 AC_CONFIG_AUX_DIR([build-aux])
 AC_CONFIG_HEADERS([config.h])
 AM_INIT_AUTOMAKE
 
+dnl We use GTK+ 2.0 API, with no deprecated ones.
+AH_BOTTOM([
+#define GTK_DISABLE_DEPRECATED 1
+])
+
 dnl Checks for programs.
-AC_GNU_SOURCE
+AC_USE_SYSTEM_EXTENSIONS
 AC_PROG_CC
 AM_PROG_CC_C_O
 
@@ -70,12 +75,9 @@ PKG_CHECK_MODULES(GLU, glu,,
 
 
 dnl Checks for libraries.
-PKG_CHECK_MODULES(GUILE, guile-2.0,,
-  AC_SEARCH_LIBS([scm_c_string_length], [guile],,
-	AC_MSG_ERROR("Guile 2.0 or later is required"))
-)
-
+GUILE_PKG([3.0])
 GUILE_PROGS
+GUILE_FLAGS
 
 AC_SEARCH_LIBS([cos],[m],,
 	AC_MSG_ERROR("No maths library present" ))
@@ -106,5 +108,6 @@ AC_SUBST(PACKAGE)
 AC_SUBST(VERSION)
 
 
-AC_OUTPUT(Makefile po/Makefile)
+AC_CONFIG_FILES([Makefile po/Makefile])
+AC_OUTPUT
 
